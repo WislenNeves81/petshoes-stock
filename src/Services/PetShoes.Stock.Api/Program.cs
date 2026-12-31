@@ -1,4 +1,3 @@
-using Marraia.Notifications.Configurations;
 using PetShoes.Stock.Api.Core.Infrastructure.IoC;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -6,9 +5,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
-builder.Services.AddSmartNotification();
-
-new RootBootstrapper().BootstrapperRegisterServices(builder.Services, builder.Configuration);
+new RootBootstrapper().BootstrapperRegisterServices(builder.Services);
 
 var app = builder.Build();
 

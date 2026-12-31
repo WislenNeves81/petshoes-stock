@@ -1,18 +1,20 @@
-﻿using PetShoes.Stock.Api.Core.Application.AppStock.ViewModel;
+using PetShoes.Stock.Api.Core.Application.AppStock.ViewModel;
+using PetShoes.Stock.Domain.Entities;
 
-namespace PetShoes.Stock.Api.Core.Application.AppStock.Mapping
+namespace PetShoes.Stock.Api.Core.Application.AppStock.Mapping;
+
+internal static class StockMapping
 {
-    public static class StockMapping
+    internal static StockViewModel ToViewModel(this InventoryItem item)
     {
-        public static StockViewModel ToViewModel(this Domain.Entities.Stock stock)
+        return new StockViewModel
         {
-            return new StockViewModel
-            {
-                Id = stock.Id,
-                ProductId = stock.ProductId,
-                Size = stock.Size,
-                Quantity = stock.Quantity
-            };
-        }
+            Id = item.Id,
+            Sku = item.Sku.Value,
+            AvailableQuantity = item.AvailableQuantity,
+            IsActive = item.IsActive,
+            CreatedAt = item.CreatedAt,
+            UpdatedAt = item.UpdatedAt
+        };
     }
 }

@@ -13,6 +13,7 @@ Stock usara PostgreSQL, com banco proprio. `Marraia.Postgres` e a candidata para
 
 ## Consequencias
 
+- O adaptador MongoDB existente e transitorio nesta etapa; a implementacao ainda nao migrou para PostgreSQL.
 - O desenho de reserva deve usar uma transacao local e uma estrategia explicita de concorrencia.
 - A tabela/registro de Outbox deve compartilhar a transacao que grava a reserva e registra mensagens a publicar.
 - O projeto deve poder substituir a biblioteca sem alterar regras de dominio.

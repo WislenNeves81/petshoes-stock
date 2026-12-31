@@ -22,7 +22,7 @@ flowchart LR
     Infra -->|resultados de reserva| Order
 ```
 
-As dependencias de banco e mensageria ficam em Infrastructure. A separacao em projetos .NET sera definida durante a evolucao; os nomes das pastas atuais, sozinhos, nao garantem essas fronteiras.
+As dependencias de banco e mensageria ficam em Infrastructure. O projeto `PetShoes.Stock.Domain` inicia a separacao real do dominio; Application, Infrastructure e API ainda estao hospedados no projeto da API e serao extraidos em etapas posteriores. Os nomes das pastas, sozinhos, nao garantem essas fronteiras.
 
 ## Persistencia e mensagens
 
@@ -46,3 +46,4 @@ As dependencias de banco e mensageria ficam em Infrastructure. A separacao em pr
 - [ADR-0003 — RabbitMQ e confiabilidade](decisions/ADR-0003-messaging.md)
 - [Fluxo da Saga de pedido, estoque e pagamento](flows/order-payment-inventory-saga.md)
 - [Desenvolvimento assistido por IA](../engineering/ai-assisted-development.md)
+- [ADR-0004: identidade de inventario por SKU](decisions/ADR-0004-stock-sku-contract.md)
