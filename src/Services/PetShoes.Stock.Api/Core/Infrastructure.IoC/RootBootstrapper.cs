@@ -5,9 +5,9 @@ namespace PetShoes.Stock.Api.Core.Infrastructure.IoC
 {
     public class RootBootstrapper
     {
-        public void BootstrapperRegisterServices(IServiceCollection services, IConfiguration configuration)
+        public void BootstrapperRegisterServices(IServiceCollection services)
         {
-            new RepositoryBootstrapper().ChildServiceRegister(services, configuration);
+            new RepositoryBootstrapper().ChildServiceRegister(services);
             new ApplicationBootstrapper().ChildServiceRegister(services);
         }
     }

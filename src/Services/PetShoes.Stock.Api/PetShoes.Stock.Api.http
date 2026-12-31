@@ -1,6 +1,24 @@
 @PetShoes.Stock.Api_HostAddress = http://localhost:5287
 
-GET {{PetShoes.Stock.Api_HostAddress}}/weatherforecast/
+POST {{PetShoes.Stock.Api_HostAddress}}/petshoes/api/stock
+Content-Type: application/json
+
+{
+  "sku": "PET-BLUE-38",
+  "availableQuantity": 12
+}
+
+### Get inventory item
+GET {{PetShoes.Stock.Api_HostAddress}}/petshoes/api/stock/00000000-0000-0000-0000-000000000001
 Accept: application/json
 
-###
+### Set available quantity
+PUT {{PetShoes.Stock.Api_HostAddress}}/petshoes/api/stock/00000000-0000-0000-0000-000000000001
+Content-Type: application/json
+
+{
+  "availableQuantity": 10
+}
+
+### Deactivate inventory item
+DELETE {{PetShoes.Stock.Api_HostAddress}}/petshoes/api/stock/00000000-0000-0000-0000-000000000001

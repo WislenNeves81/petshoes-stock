@@ -1,12 +1,11 @@
-﻿namespace PetShoes.Stock.Api.Core.Application.AppStock.ViewModel
+namespace PetShoes.Stock.Api.Core.Application.AppStock.ViewModel;
+
+public sealed class StockViewModel
 {
-    public class StockViewModel
-    {
-        public Guid Id { get; set; }
-        public Guid ProductId { get; set; }
-        public int Size { get; set; }
-        public int Quantity { get; set; }
-        public DateTime CreatedAt { get; set; }
-        public DateTime UpdatedAt { get; set; }
-    }
+    public Guid Id { get; init; }
+    public string Sku { get; init; } = string.Empty;
+    public int AvailableQuantity { get; init; }
+    public bool IsActive { get; init; }
+    public DateTimeOffset CreatedAt { get; init; }
+    public DateTimeOffset UpdatedAt { get; init; }
 }

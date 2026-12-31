@@ -1,19 +1,14 @@
-﻿namespace PetShoes.Stock.Api.Core.Application.AppStock.Input
-{
-    public class StockInput
-    {
-        public StockInput(){}
+using System.ComponentModel.DataAnnotations;
 
-        public StockInput(Guid productId, 
-                            int size, 
-                            int quantity)
-        {
-            ProductId = productId;
-            Size = size;
-            Quantity = quantity;
-        }
-        public Guid ProductId { get; set; }
-        public int Size { get; set; }
-        public int Quantity { get; set; }
-    }
+namespace PetShoes.Stock.Api.Core.Application.AppStock.Input;
+
+public sealed class StockInput
+{
+    [Required]
+    [StringLength(64, MinimumLength = 1)]
+    [RegularExpression("^[A-Za-z0-9-]+$")]
+    public string Sku { get; init; } = string.Empty;
+
+    [Range(0, int.MaxValue)]
+    public int AvailableQuantity { get; init; }
 }
